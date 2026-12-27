@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import logger from './middleware/logger.js';   
 import notFound from './middleware/notFound.js';    
+import errorHandler from './middleware/errorHandler.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,5 +21,6 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use(notFound);
+app.use(errorHandler);
 
 export default app;                
