@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Oina is a store for computer games: new releases, sales, reviews and a library of your own." />
+    <meta name="theme-color" content="#12141c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Oina, a game store</title>
+    <script>
+      // Set the theme before the first paint, so the page does not flash.
+      try {
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('oina.theme')) || 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

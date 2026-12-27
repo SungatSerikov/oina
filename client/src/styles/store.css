@@ -1,0 +1,223 @@
+/* The big stage. Its lower edge is cut at the same angle as the pictures change. */
+
+.stage {
+  position: relative;
+  height: clamp(580px, 94svh, 1060px);
+  margin-top: calc(var(--header) * -1);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+.stage-loading { animation: breathe 1.2s ease-in-out infinite alternate; background: var(--raise); }
+.stage-view, .stage-art, .stage-shade { position: absolute; inset: 0; }
+.stage-view { touch-action: pan-y; }
+.stage-art picture { position: absolute; inset: -22px; }
+.stage-art img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; user-select: none; }
+.stage-shade {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.5), transparent 24%),
+    linear-gradient(78deg, oklch(from var(--tint) 0.12 calc(c * 0.4) h / 0.88), oklch(from var(--tint) 0.12 calc(c * 0.4) h / 0.4) 36%, transparent 62%),
+    linear-gradient(transparent 58%, oklch(from var(--tint) 0.12 calc(c * 0.4) h / 0.72));
+  pointer-events: none;
+}
+
+.stage-content {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px clamp(24px, 4vw, 72px);
+  max-width: calc(var(--wrap) + var(--edge) * 2);
+  margin-inline: auto;
+  padding: 0 var(--edge) calc(var(--slant) + clamp(20px, 3.4vh, 40px));
+  pointer-events: none;
+}
+.stage-content > * { pointer-events: auto; }
+.stage-text { display: grid; justify-items: start; gap: 18px; }
+.stage-text h1 a { display: block; text-decoration: none; }
+.stage-text .game-logo { width: auto; max-width: min(560px, 100%); max-height: min(230px, 27svh); object-fit: contain; object-position: left bottom; filter: drop-shadow(0 6px 22px rgb(0 0 0 / 0.5)); }
+.stage-tagline { max-width: 34ch; font-size: clamp(18px, 1.6vw, 24px); font-weight: 520; line-height: 1.35; text-wrap: balance; text-shadow: 0 1px 12px rgb(0 0 0 / 0.5); }
+.stage-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stage-buy .price-tag { margin-right: 10px; }
+
+.stage-rail { display: flex; align-items: end; gap: 12px; }
+.stage-pause { background: rgb(0 0 0 / 0.35); backdrop-filter: blur(14px); }
+.stage-picks { display: flex; align-items: end; gap: 10px; }
+.stage-pick {
+  position: relative;
+  width: clamp(62px, 5.6vw, 92px);
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: width 0.45s var(--ease), opacity 0.2s;
+  opacity: 0.72;
+}
+.stage-pick .cover { border-radius: 10px; }
+.stage-pick:hover { opacity: 1; }
+.stage-pick[aria-current='true'] { width: clamp(84px, 7.8vw, 126px); opacity: 1; }
+.stage-pick[aria-current='true'] .cover { box-shadow: 0 0 0 3px var(--buy); }
+.stage-time { position: absolute; inset: auto 8px 8px; height: 4px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.3); }
+.stage-time span { display: block; height: 100%; background: var(--buy); transform-origin: left; animation: stage-time 8s linear both; }
+@keyframes stage-time { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-time { display: none; }
+}
+
+@media (max-width: 1080px) {
+  .stage-content { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .stage { height: clamp(560px, 88svh, 900px); }
+  .stage-shade {
+    background:
+      linear-gradient(rgb(0 0 0 / 0.45), transparent 22%),
+      linear-gradient(transparent 26%, oklch(from var(--tint) 0.12 calc(c * 0.4) h / 0.93) 74%);
+  }
+  .stage-text { gap: 12px; }
+  .stage-text .game-logo { max-height: 19svh; max-width: 78%; }
+  .stage-tagline { font-size: 17px; }
+  .stage-buy .button-glass { display: none; }
+  .stage-content:has(.stage-buy > .button-glass:nth-child(2)) .stage-buy .button-glass:nth-child(2) { display: inline-flex; }
+  .stage-rail { gap: 10px; }
+  .stage-picks { flex: 1; gap: 7px; }
+  .stage-pick { width: auto; flex: 1 1 0; }
+  .stage-pick[aria-current='true'] { width: auto; flex-grow: 1.45; }
+  .stage-pick .cover { border-radius: 8px; }
+  .stage-time { inset: auto 5px 5px; height: 3px; }
+}
+
+/* Below the stage */
+
+.store { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(64px, 8.5vw, 136px); padding-block: clamp(36px, 5vw, 76px) clamp(70px, 9vw, 140px); }
+.block { min-width: 0; }
+.block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: clamp(18px, 2vw, 30px); }
+.block-head .text-link { margin-left: auto; }
+.block > h2:not(.visually-hidden) { margin-bottom: clamp(18px, 2vw, 30px); }
+.block-arrows { display: flex; }
+
+.wide-row {
+  position: relative;
+  display: grid;
+  grid: auto / auto-flow clamp(280px, 38vw, 580px);
+  gap: clamp(14px, 1.7vw, 26px);
+  margin-inline: calc(var(--edge) * -1);
+  padding: 4px var(--edge) 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+.wide { scroll-snap-align: start; }
+.wide a { display: block; text-decoration: none; }
+.wide-art { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--tint); }
+.wide-art > img:first-child:not(.game-logo) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.7s var(--ease); }
+.wide-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(20deg, oklch(from var(--tint) 0.13 calc(c * 0.5) h / 0.85), transparent 56%); }
+.wide-art .game-logo, .wide-art .game-name { position: absolute; z-index: 1; bottom: 20px; left: 22px; max-width: 48%; max-height: 40%; object-fit: contain; object-position: left bottom; color: white; }
+.wide-art .game-name { font-size: 34px; }
+.wide-cut {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  padding: 8px 20px 10px 34px;
+  background: var(--buy);
+  color: var(--on-buy);
+  font: 840 clamp(24px, 2.6vw, 38px) / 1.05 var(--body);
+  letter-spacing: -0.045em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%);
+}
+.wide-text { display: flex; align-items: start; justify-content: space-between; gap: 6px 20px; padding-top: 14px; }
+.wide-tagline { font-weight: 540; line-height: 1.4; }
+.wide-text .price-tag { flex: none; flex-direction: column; align-items: end; gap: 0; font-size: 19px; }
+.wide-text .discount { display: none; }
+@media (hover: hover) { .wide a:hover .wide-art > img:first-child:not(.game-logo) { scale: 1.06; } }
+
+/* Genres as big words. The picture is behind the letters. */
+.genre-index { display: flex; flex-wrap: wrap; gap: 0 0.32em; font: 860 clamp(46px, 9.1vw, 158px) / 0.98 var(--body); letter-spacing: -0.042em; }
+.genre-index a {
+  display: block;
+  padding: 0 0.05em 0.1em 0;
+  background: var(--art, none) center / cover;
+  background-clip: text;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  text-decoration: none;
+  transition: -webkit-text-fill-color 0.3s, translate 0.4s var(--spring), filter 0.3s;
+}
+@media (hover: hover) {
+  .genre-index:hover a { -webkit-text-fill-color: var(--line); }
+  .genre-index a:hover { translate: 0 -0.05em; -webkit-text-fill-color: var(--glow); }
+  .genre-index a[data-art='true']:hover { -webkit-text-fill-color: transparent; filter: brightness(1.55) saturate(1.25); }
+  [data-theme='light'] .genre-index a[data-art='true']:hover { filter: none; }
+}
+.genre-index a[data-art='true']:focus-visible { -webkit-text-fill-color: transparent; }
+
+.free {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(440px, 44vw, 700px);
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: polygon(0 0, 100% var(--slant), 100% calc(100% - var(--slant)), 0 100%);
+}
+.free-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.free::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(72deg, oklch(from var(--tint) 0.12 calc(c * 0.5) h / 0.92), oklch(from var(--tint) 0.12 calc(c * 0.5) h / 0.4) 42%, transparent 68%); }
+.free-text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--edge) * 2);
+  margin-inline: auto;
+  padding: calc(var(--slant) + 50px) var(--edge) calc(var(--slant) + 34px);
+}
+.free-text .game-logo { max-width: min(520px, 80%); max-height: 200px; object-fit: contain; object-position: left; }
+.free-text p { max-width: 36ch; font-size: clamp(18px, 1.5vw, 22px); font-weight: 520; line-height: 1.4; }
+.free-word {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--edge) * 0.6);
+  bottom: calc(var(--slant) * 0.4);
+  color: var(--buy);
+  font: 880 clamp(110px, 25vw, 440px) / 0.8 var(--body);
+  letter-spacing: -0.075em;
+  user-select: none;
+}
+@media (max-width: 860px) {
+  .block-arrows { display: none; }
+  .free { min-height: 580px; }
+  .free::before { background: linear-gradient(transparent 20%, oklch(from var(--tint) 0.12 calc(c * 0.5) h / 0.95) 68%); }
+  .free-word { top: calc(var(--slant) + 18px); right: 12px; bottom: auto; }
+}
+
+/* Browse */
+
+:is(.grid, .empty) + .block { margin-top: clamp(48px, 6vw, 90px); }
+
+.browse-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; margin-bottom: clamp(20px, 2.6vw, 38px); }
+.browse-head h1 { animation: word-in 0.45s var(--ease) backwards; }
+@keyframes word-in { from { opacity: 0; translate: -26px 0; } }
+.browse-head p { color: var(--quiet); font-size: 18px; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 3vw, 42px); }
+
+.filters-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.filters-end .select select { width: auto; min-height: 44px; padding-block: 8px; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .filters .chips { flex-wrap: nowrap; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); overflow-x: auto; scrollbar-width: none; max-width: 100vw; }
+  .filters-end { width: 100%; }
+}
+@media (max-width: 520px) {
+  .filters-end .select { flex: 1 1 40%; min-width: 0; }
+  .filters-end .select select { width: 100%; }
+  .filters-end .switch { flex: 1 1 100%; }
+}

@@ -1,0 +1,349 @@
+/* The colour of the game on screen. Every surface below is made of it. */
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a5f8f;
+}
+
+:root {
+  --buy: #ffd21f;
+  --buy-edge: #c79a00;
+  --on-buy: #17140a;
+  --body: 'Onest Variable', system-ui, sans-serif;
+
+  --wrap: 1480px;
+  --edge: clamp(16px, 4vw, 64px);
+  --header: 68px;
+  --slant: clamp(18px, 3.6vw, 60px);
+  --round: 14px;
+  --spring: cubic-bezier(0.2, 1.1, 0.35, 1.12);
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  transition: --tint 0.9s var(--ease);
+}
+
+[data-theme='light'],
+[data-theme='light'] [data-tint] {
+  --paper: oklch(from var(--tint) 0.965 calc(c * 0.12) h);
+  --sheet: oklch(from var(--tint) 0.995 calc(c * 0.03) h);
+  --raise: oklch(from var(--tint) 0.915 calc(c * 0.22) h);
+  --line: oklch(from var(--tint) 0.85 calc(c * 0.24) h);
+  --ink: oklch(from var(--tint) 0.2 calc(c * 0.3) h);
+  --quiet: oklch(from var(--tint) 0.44 calc(c * 0.32) h);
+  --glow: oklch(from var(--tint) 0.47 calc(c * 0.95) h);
+  --good: #0f7440;
+  --bad: #b3261e;
+  --bad-sheet: #ffe3df;
+}
+
+/* The header has no background over a picture, so there it is dark in both themes. */
+[data-theme='dark'],
+[data-theme='dark'] [data-tint],
+:root:has(.over-picture) .header[data-scrolled='false'] {
+  --paper: oklch(from var(--tint) 0.18 calc(c * 0.3) h);
+  --sheet: oklch(from var(--tint) 0.23 calc(c * 0.34) h);
+  --raise: oklch(from var(--tint) 0.295 calc(c * 0.38) h);
+  --line: oklch(from var(--tint) 0.375 calc(c * 0.38) h);
+  --ink: oklch(from var(--tint) 0.975 calc(c * 0.05) h);
+  --quiet: oklch(from var(--tint) 0.79 calc(c * 0.22) h);
+  --glow: oklch(from var(--tint) 0.8 calc(c * 0.75) h);
+  --good: #7ce8a5;
+  --bad: #ffa79d;
+  --bad-sheet: #52201d;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'],
+[data-theme='dark'] { color-scheme: dark; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block: calc(var(--header) + 12px) 90px;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 420 16px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img { display: block; max-width: 100%; }
+
+main { min-height: calc(100svh - var(--header)); }
+main:focus { outline: none; }
+
+h1 {
+  font: 820 clamp(38px, 5.4vw, 84px) / 0.98 var(--body);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h2 {
+  font: 780 clamp(26px, 2.6vw, 40px) / 1.08 var(--body);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--buy);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+[data-theme='light'] :focus-visible { outline-color: var(--glow); }
+[data-theme='light'] [data-theme='dark'] :focus-visible { outline-color: var(--buy); }
+
+::selection { background: var(--buy); color: var(--on-buy); }
+
+.wrap {
+  max-width: calc(var(--wrap) + var(--edge) * 2);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+.page { padding-block: clamp(28px, 4.5vw, 64px) 96px; }
+.page-title { margin-bottom: clamp(24px, 3vw, 44px); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: fixed;
+  z-index: 60;
+  top: 12px;
+  left: 12px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  translate: 0 -80px;
+}
+.skip:focus-visible { translate: 0 0; }
+
+.icon { width: 22px; height: 22px; flex: none; }
+.flip { display: grid; rotate: 180deg; }
+
+.note { color: var(--quiet); font-size: 15px; }
+.text-bad { color: var(--bad); }
+
+.text-link {
+  color: var(--glow);
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.text-link:hover { text-decoration-thickness: 3px; }
+
+code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--raise);
+  color: var(--ink);
+  font: 550 0.9em/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons. The yellow one is a gamepad button: it has an edge and goes down when pressed. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--raise);
+  color: var(--ink);
+  font-weight: 640;
+  text-align: center;
+  text-decoration: none;
+  transition: translate 0.12s, box-shadow 0.12s, background-color 0.18s;
+}
+.button:hover { background: var(--line); }
+.button:active { translate: 0 2px; }
+.button:disabled { opacity: 0.55; cursor: default; }
+
+.button-buy {
+  background: var(--buy);
+  box-shadow: inset 0 -4px 0 var(--buy-edge), 0 8px 24px -10px rgb(255 210 31 / 0.55);
+  color: var(--on-buy);
+  padding: 9px 24px 13px;
+  font-weight: 720;
+}
+.button-buy:hover { background: #ffdf57; }
+.button-buy:active {
+  translate: 0 3px;
+  box-shadow: inset 0 -1px 0 var(--buy-edge), 0 2px 8px -4px rgb(255 210 31 / 0.55);
+}
+
+.button-glass {
+  background: rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(14px);
+}
+.button-glass:hover { background: rgb(255 255 255 / 0.24); }
+[data-theme='light'] .buy-box .button-glass { background: var(--raise); }
+
+.button-danger { background: var(--bad-sheet); color: var(--bad); }
+.button-danger:hover { background: var(--bad); color: var(--paper); }
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.round-button:hover { background: color-mix(in oklab, var(--ink) 14%, transparent); }
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--glow);
+  font-weight: 620;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.text-button .icon { width: 18px; height: 18px; }
+.text-button:hover { text-decoration-thickness: 3px; }
+.text-button.text-bad { color: var(--bad); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Fields */
+
+input:not([type='radio'], [type='file'], [type='color']),
+select,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--raise);
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 0.15s;
+}
+input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 0.8; }
+input:hover, select:hover, textarea:hover { box-shadow: inset 0 0 0 1.5px var(--line); }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2.5px var(--glow);
+}
+textarea { resize: vertical; field-sizing: content; min-height: 110px; }
+
+.field { display: grid; align-content: start; gap: 8px; }
+.field-label { font-weight: 620; }
+legend.field-label { margin-bottom: 8px; padding: 0; }
+.field-hint { display: block; color: var(--quiet); font-size: 14px; font-weight: 420; }
+
+.form-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--bad-sheet);
+  color: var(--ink);
+  font-weight: 560;
+}
+
+/* Lists of options open as part of the page where the browser can already do it. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  select::picker-icon {
+    content: '';
+    width: 9px;
+    height: 9px;
+    margin: -4px 2px 0 auto;
+    border: solid var(--quiet);
+    border-width: 0 2.2px 2.2px 0;
+    rotate: 45deg;
+    transition: rotate 0.35s var(--spring);
+  }
+  select:open::picker-icon { rotate: 225deg; }
+  ::picker(select) {
+    margin-block: 8px;
+    max-height: 340px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.5);
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity 0.18s, translate 0.35s var(--spring), overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  }
+  select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style { opacity: 0; translate: 0 -10px; }
+  }
+  option { padding: 9px 12px; border-radius: 9px; }
+  option:hover, option:focus-visible { background: var(--raise); outline: none; }
+  option::checkmark { order: 1; margin-inline-start: auto; }
+}
+
+/* Moving from one page to another */
+
+.header { view-transition-name: header; }
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+::view-transition-group(header), ::view-transition-group(dock) { z-index: 10; }
+::view-transition-old(cover), ::view-transition-new(cover) { height: 100%; object-fit: cover; border-radius: var(--round); }
+
+/* While the theme spreads in a circle nothing else may fade. */
+[data-spreading]::view-transition-group(*),
+[data-spreading]::view-transition-old(*),
+[data-spreading]::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+[data-spreading] :is(.header, .dock, .cover) { view-transition-name: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

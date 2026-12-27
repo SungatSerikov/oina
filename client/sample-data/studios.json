@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Altyn Forge",
+    "city": "Almaty",
+    "about": "Big open worlds built on the stories of the Great Steppe."
+  },
+  {
+    "id": 2,
+    "name": "Nightroad Works",
+    "city": "Astana",
+    "about": "Games about driving after dark. The radio is always on."
+  },
+  {
+    "id": 3,
+    "name": "Fernwood Games",
+    "city": "Oskemen",
+    "about": "Three friends who make quiet games about unlikely friendships."
+  },
+  {
+    "id": 4,
+    "name": "Low Tide",
+    "city": "Aktau",
+    "about": "A small horror team by the Caspian Sea."
+  },
+  {
+    "id": 5,
+    "name": "Sixfold",
+    "city": "Astana",
+    "about": "Strategy games that fit in one evening."
+  },
+  {
+    "id": 6,
+    "name": "Party of Four",
+    "city": "Shymkent",
+    "about": "Everything we make is for one couch and four controllers."
+  },
+  {
+    "id": 7,
+    "name": "Small Rooms",
+    "city": "Karaganda",
+    "about": "Short games with a warm light on."
+  }
+]
