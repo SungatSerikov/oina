@@ -7,11 +7,11 @@ function create(req, res){
 
 function update(req, res){
     const id = Number(req.params.id)
-    if(!getGameById(id)){
-        return res.status(404).json({ error : "Game not found! Update failed" })
-    }
     const data = req.body
     const game = updateGame(id, data)
+    if(!game){
+        return res.status(404).json({ error : "Game not found! Update failed"})
+    }
     return res.status(200).json(game)
 }
 
