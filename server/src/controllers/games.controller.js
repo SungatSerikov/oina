@@ -1,4 +1,19 @@
-import { getGameById, createGame, updateGame, deleteGame } from '../models/games.model.js';
+import { getGameById, createGame, updateGame, deleteGame, getAllGames } from '../models/games.model.js';
+function list(req, res) {
+    const { search } = req.query;
+    return res.json(getAllGames(search));
+}
+
+function getOne(req, res) {
+    const game = getGameById(Number(req.params.id));
+
+    if (!game) {
+        return res.status(404).json({ error: 'Game not found' });
+    }
+
+    return res.json(game);
+}
+
 function create(req, res){
     const data = req.body
     const game = createGame(data)
@@ -26,4 +41,4 @@ function _delete(req, res){
     }
 }
 
-export { create, update, _delete}
+export { list, getOne, create, update, _delete };
